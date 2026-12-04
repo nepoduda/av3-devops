@@ -31,7 +31,6 @@ def ler_formulario():
 
 @app.before_request
 def preparar_banco():
-    # O health check testa o banco por conta própria e não pode falhar aqui.
     if request.path != "/healthz":
         db.ensure_schema()
 
